@@ -1,0 +1,1610 @@
+/* ===== 基本 ===== */
+:root {
+  --img-back: url('img/back.png');
+  --img-arrow: url('img/back.png');
+  --img-tag: url('img/tag.png');
+  --img-name-tag: url('img/name_tag.png');
+  --cyan: #3ee8ff;
+  --nav-idle: #dc8dbc;
+  --nav-hover: #c64a93;
+  --nav-active: #a3105f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(to top, #FDFFE4 20%, #FFFFFF) fixed;
+  color: #222;
+}
+
+.track {
+  height: 500vh;
+}
+
+
+/* ===== 導覽列 ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 88px;
+  padding: 32px 64px 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: linear-gradient(to bottom, #EF65B1 -40%, transparent);
+  pointer-events: none;
+}
+
+nav a {
+  display: block;
+  pointer-events: auto;
+}
+
+nav img {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+
+.nav_logo img {
+  height: 44px;
+}
+
+.nav_links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 36px);
+}
+
+.nav_item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  color: var(--nav-idle);
+  font-family: 'ZCOOL QingKe HuangYou', 'Noto Sans TC', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-decoration: none;
+  filter: drop-shadow(0 0 0 #fff);
+  transition: color 0.25s, transform 0.35s cubic-bezier(.34, 1.8, .64, 1), filter 0.25s;
+}
+
+.nav_item:hover {
+  color: var(--nav-hover);
+  transform: translateY(-3px);
+  filter: drop-shadow(2px 2px 0 #fff);
+}
+
+.nav_item:active {
+  transform: translateY(0) scale(0.94);
+}
+
+.nav_item:focus-visible {
+  outline: 2px solid var(--nav-active);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.nav_item.active {
+  color: var(--nav-active);
+  filter: drop-shadow(3px 3px 0 #fff);
+}
+
+.nav_item.active span {
+  -webkit-text-stroke: 5px #fff;
+  paint-order: stroke fill;
+}
+
+.nav_item .ic {
+  display: block;
+  height: 1.3em;
+  width: auto;
+  transition: transform 0.45s cubic-bezier(.34, 1.8, .64, 1);
+}
+
+.nav_item .ic.b {
+  display: none;
+}
+
+.nav_item.active .ic.a,
+.nav_item:hover .ic.a {
+  display: none;
+}
+
+.nav_item.active .ic.b,
+.nav_item:hover .ic.b {
+  display: block;
+}
+
+.nav_item:hover .ic {
+  transform: rotate(-14deg) scale(1.2);
+}
+
+.nav_item.active .ic {
+  animation: icopop 0.6s cubic-bezier(.34, 1.8, .64, 1);
+}
+
+.nav_bar {
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 4px;
+  width: 0;
+  border-radius: 4px;
+  background: var(--nav-active);
+  transition: transform 0.5s cubic-bezier(.34, 1.4, .64, 1), width 0.5s cubic-bezier(.34, 1.4, .64, 1);
+  pointer-events: none;
+}
+
+
+/* ===== 星星背景 ===== */
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: var(--star, 4.2vw);
+  height: var(--star, 4.2vw);
+  margin: calc(var(--star, 4.2vw) / -2) 0 0 calc(var(--star, 4.2vw) / -2);
+  will-change: transform;
+}
+
+.star i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url('img/star.png') center / contain no-repeat;
+}
+
+
+/* ===== 第一頁 ===== */
+.hero {
+  --cw: min(39.71vw, 355.3px);
+  --ch: calc(var(--cw) * 1.4);
+  --gapL: 3vw;
+  --gapR: 3vw;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  font-family: 'Nunito', 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+.hero button {
+  pointer-events: auto;
+}
+
+.hero_left,
+.sticker_wrap,
+.hero_right {
+  transition: opacity 0.5s, transform 0.6s cubic-bezier(.2, .8, .2, 1);
+  animation: heroin 0.9s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+.hero_left { animation-delay: 0.1s; }
+.sticker_wrap { animation-delay: 0.35s; }
+.hero_right { animation-delay: 0.5s; }
+
+/* logo 與小標 */
+.hero_left {
+  position: absolute;
+  right: calc(50% + var(--cw) / 2 + var(--gapL));
+  top: 23%;
+  width: clamp(190px, 23vw, 270px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero_logo {
+  width: 100%;
+  animation: bob 4s ease-in-out infinite;
+}
+
+.pill {
+  display: inline-block;
+  border-radius: 999px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.pill_dark {
+  padding: 7px 22px;
+  background: #a3105f;
+  color: #fff;
+  font-size: 16px;
+}
+
+.pill_concept {
+  padding: 6px 20px;
+  border: 3px solid #A70B64;
+  background: #FFA2D5;
+  color: #fff;
+  font-family: 'Lilita One', sans-serif;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 6px #111;
+  paint-order: stroke fill;
+}
+
+/* NEW! 貼紙 */
+.sticker_wrap {
+  position: absolute;
+  left: calc(50% + var(--cw) / 2 - 65px);
+  top: calc(52% - var(--ch) / 2);
+  scale: 0.8;
+  transform-origin: left bottom;
+}
+
+.sticker {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px 9px;
+  border-radius: 30px;
+  background: #a3105f;
+  color: #fff;
+  transform: rotate(-12deg);
+  animation: wobble 3.5s ease-in-out infinite;
+}
+
+.sticker b {
+  padding-top: 6px;
+  font-family: 'Lilita One', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  -webkit-text-stroke: 8px #111;
+  paint-order: stroke fill;
+}
+
+.sticker small {
+  margin-top: 3px;
+  padding: 0 6px 4px;
+  font-family: 'Lilita One', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.spark {
+  position: absolute;
+  background: #ff8fc8;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.spark_a {
+  left: 76px;
+  top: 88px;
+  width: 26px;
+  height: 26px;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.spark_b {
+  left: 50px;
+  top: 100px;
+  width: 16px;
+  height: 16px;
+  animation-delay: 1.1s;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* 右側文字與按鈕 */
+.hero_right {
+  position: absolute;
+  left: calc(50% + var(--cw) / 2 + var(--gapR));
+  top: 55%;
+  width: min(26vw, 400px);
+}
+
+.hero_right p {
+  margin: 14px 0 18px 2px;
+  color: #380422;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.next_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border: 1.5px solid #ff8fc8;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff, #FFE3F3);
+  color: #7a0b45;
+  font-family: 'ZCOOL QingKe HuangYou', 'Noto Sans TC', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(.34, 1.8, .64, 1), background 0.2s, box-shadow 0.2s;
+}
+
+.next_btn svg {
+  transition: transform 0.25s;
+}
+
+.next_btn:hover svg {
+  transform: translateX(4px);
+}
+
+.next_btn:active {
+  transform: scale(0.95);
+}
+
+/* 書打開後退場 */
+.opened .hero_left { opacity: 0; transform: translateX(-50px); }
+.opened .hero_right { opacity: 0; transform: translateX(50px); }
+.opened .sticker_wrap { opacity: 0; transform: scale(0.8); }
+.opened .hero button { pointer-events: none; }
+
+/* 書下方說明文字 */
+.caption {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  text-align: center;
+  font-family: 'Lilita One', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.03em;
+  color: #111;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.cap_a {
+  margin-right: 0.4em;
+  color: #fff;
+  -webkit-text-stroke: 5px #111;
+  paint-order: stroke fill;
+}
+
+body.opened .caption { opacity: 1; }
+body:has(.book.out) .caption { opacity: 0; }
+
+
+/* ===== 書本 ===== */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2200px;
+  transform: translateY(2vh);
+  filter: drop-shadow(8px 8px 0 rgba(163, 16, 95, 0.35));
+}
+
+.book {
+  position: relative;
+  width: min(79.42vw, 710.6px);
+  aspect-ratio: 10 / 7;
+  transform-style: preserve-3d;
+  transition: transform 800ms ease;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
+}
+
+.book.closed {
+  transform: translateX(-25%);
+}
+
+.book.out {
+  opacity: 0;
+  filter: blur(6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.8s ease 0.5s, filter 0.8s ease 0.5s, visibility 0s linear 1.3s;
+}
+
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 800ms ease;
+}
+
+.sheet.dragging {
+  transition: none;
+}
+
+.sheet:nth-child(2) { z-index: 6; }
+.sheet:nth-child(3) { z-index: 5; }
+.sheet:nth-child(4) { z-index: 4; }
+.sheet:nth-child(5) { z-index: 3; }
+.sheet:nth-child(6) { z-index: 2; }
+.sheet:nth-child(7) { z-index: 1; }
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9d5cf;
+  background: #fff center / cover no-repeat;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.face_front {
+  border-radius: 0 6px 6px 0;
+}
+
+.face_back {
+  border-radius: 6px 0 0 6px;
+  transform: rotateY(180deg);
+}
+
+.sheet:nth-child(2) .face_front {
+  border-color: #2b2b2b;
+  background-color: #2b2b2b;
+  color: #fff;
+  font-size: clamp(20px, 4vw, 34px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* 封底與唱片夾層 */
+.book_end {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  border-radius: 0 6px 6px 0;
+  background-color: #FF88CA;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .55) 17%, transparent 18%),
+    radial-gradient(circle, rgba(255, 255, 255, .55) 17%, transparent 18%);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 18px 18px;
+  overflow: hidden;
+}
+
+.sleeve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  bottom: 0;
+  background-color: #FF99D1;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, .55) 17%, transparent 18%),
+    radial-gradient(circle, rgba(255, 255, 255, .55) 17%, transparent 18%);
+  background-size: 34px 34px, 34px 34px;
+  background-position: 0 0, 18px 18px;
+}
+
+
+/* ===== CD 與周邊 ===== */
+.cd {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url('img/cd.png') center / cover no-repeat;
+  -webkit-mask: radial-gradient(circle, transparent 0 7%, #000 7.5%);
+  mask: radial-gradient(circle, transparent 0 7%, #000 7.5%);
+}
+
+.book_end .cd {
+  position: absolute;
+  left: 10%;
+  top: 12%;
+  width: 80%;
+  cursor: pointer;
+}
+
+.fly {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  pointer-events: none;
+}
+
+.fly .cd {
+  position: static;
+  width: min(54vh, 32vw);
+  pointer-events: auto;
+}
+
+.fly > * {
+  touch-action: none;
+  cursor: grab;
+  will-change: transform;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/*
+.cdback {
+  position: fixed;
+  z-index: 55;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 9px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #222;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+*/
+
+/* CD 展開後的三件並列 */
+.goods {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.goods.on {
+  visibility: visible;
+}
+
+.good {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30vw;
+  transform: translateX(-50%);
+}
+
+.good_card { left: 19%; }
+.good_cd { left: 50%; }
+.good_sticker { left: 82%; }
+
+.good_img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: auto;
+}
+
+.good_label {
+  position: absolute;
+  top: 84%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Lilita One', sans-serif;
+}
+
+.good_label b {
+  display: block;
+  font-size: 22px;
+  font-weight: 400;
+  color: #fff;
+  -webkit-text-stroke: 5px #111;
+  paint-order: stroke fill;
+}
+
+.good_label small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #111;
+}
+
+.good_sticker .good_img img {
+  display: block;
+  height: 60vh;
+  width: auto;
+}
+
+.card_pair {
+  height: 44vh;
+  aspect-ratio: 1.04;
+}
+
+.card_pair .tilt {
+  width: 100%;
+  height: 100%;
+}
+
+.card_pair img {
+  position: absolute;
+  display: block;
+  height: 94%;
+  width: auto;
+}
+
+.card_front_img { left: 0; top: 0; }
+.card_back_img { right: 0; bottom: 0; }
+
+.card_front_img,
+.card_back_img {
+  transition: transform 0.4s cubic-bezier(.34, 1.45, .64, 1);
+}
+
+.tilt {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+  transition: transform 0.35s cubic-bezier(.34, 1.45, .64, 1), filter 0.3s;
+}
+
+.good_img:hover .tilt {
+  --sc: 1.06;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.6));
+}
+
+.good_img:hover .card_front_img { transform: translate(-6%, -3%) rotate(-4deg); }
+.good_img:hover .card_back_img { transform: translate(6%, 3%) rotate(4deg); }
+
+
+/* ===== 換頁 ===== */
+.wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: url('img/heartBG.png') center / cover no-repeat;
+  clip-path: polygon(0 100%, 100% 100%, 0 100%);
+}
+
+.wipe_bg {
+  position: fixed;
+  inset: -60px;
+  z-index: 59;
+  pointer-events: none;
+  filter: blur(14px);
+}
+
+.wipe_fill {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 100% 100%, 0 100%);
+}
+
+.page2 {
+  --gs: 0.855;
+  --fig: min(76vmin, 660px);
+  --figh: min(102vh, 924px);
+  --gap: min(36vw, 380px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+
+/* ===== 紙袋 ===== */
+.bag {
+  position: relative;
+  width: min(55vmin, 325px);
+  aspect-ratio: 0.78;
+  background: url('img/paperbag.png') center / contain no-repeat;
+  cursor: pointer;
+  transform-origin: 50% 90%;
+  -webkit-tap-highlight-color: transparent;
+  animation: idle 1.5s infinite;
+  transition: filter 0.4s;
+}
+
+.shard {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  clip-path: polygon(50% 0, 100% 100%, 0 80%);
+}
+
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* ===== 角色選擇 ===== */
+.gallery {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  touch-action: pan-y;
+  transition: opacity 0.5s;
+}
+
+.gallery.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gallery.away {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gallery { --u: min(1vw, 1.5vh); }       /* 1u = 設計稿寬度的 1% */
+.gallery .arrow, .gallery .gtitle { display: none; }
+
+.fig {
+  position: absolute; left: 50%; top: calc(50% - 1.1 * var(--u));
+  width: calc(31 * var(--u)); height: calc(29 * var(--u));   /* 中間角色 */
+  cursor: pointer;
+  /* 29.2=左右距離，2.2=兩側下移，0.52=兩側縮小量 */
+  transform: translate(calc(-50% + var(--d) * 33 * var(--u)), calc(-50% + var(--d) * var(--d) * 2.2 * var(--u)))
+             scale(calc(1 - var(--d) * var(--d) * 0.52));
+  transition: transform .85s cubic-bezier(.34,1.45,.64,1), opacity .6s;
+}
+.fig.hid { opacity: 0; pointer-events: none; }
+.gallery.on .fig { animation: pop 1.2s .9s backwards; }
+
+.circle { width: 100%; height: 100%; background: center / contain no-repeat;
+  filter: drop-shadow(0 4px 4px rgba(60,0,35,.3)); }
+
+.fig_btn {
+  position: absolute; left: 50%; top: calc(37 * var(--u)); translate: -50% -50%;
+  display: flex; align-items: center; justify-content: center; gap: calc(1.3 * var(--u));
+  width: calc(38 * var(--u)); height: calc(6.2 * var(--u)); padding: 0;
+  border: 1.5px solid #fff; border-radius: 999px;
+  background: transparent; color: #fff; white-space: nowrap;
+  font-family: 'Sixtyfour', monospace; font-size: calc(2.4 * var(--u));
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.fig_btn::after {
+  content: '›'; flex-shrink: 0;
+  display: grid; place-items: center;
+  width: calc(3* var(--u)); height: calc(3 * var(--u));
+  border: 1.5px solid #fff; border-radius: 50%;
+  font: calc(2.4 * var(--u)) / 1 sans-serif;
+}
+.fig.sel .fig_btn { opacity: 1; pointer-events: auto; }
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: #222;
+  font-size: 0;
+  line-height: 1;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.arrow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--img-arrow) center / contain no-repeat;
+}
+
+.arrow_next::before {
+  transform: scaleX(-1);
+}
+
+.arrow_prev {
+  left: max(8vw, 12px);
+  animation: nudgeL 1.8s ease-in-out infinite;
+}
+
+.arrow_next {
+  right: max(8vw, 12px);
+  animation: nudgeR 1.8s ease-in-out infinite;
+}
+
+.arrow:hover {
+  filter: drop-shadow(0 0 8px var(--cyan));
+  animation-play-state: paused;
+}
+
+.arrow:active {
+  transform: scale(0.9);
+}
+
+/* 標題（角色選擇與詳細頁共用） */
+.dtitle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Press Start 2P', 'DotGothic16', monospace;
+  letter-spacing: 0.06em;
+  color: #fff;
+  text-shadow: 3px 3px 0 #ff4fa3, 6px 6px 0 #3ee8ff;
+  pointer-events: none;
+}
+
+.dtitle span {
+  display: inline-block;
+  cursor: default;
+  pointer-events: auto;
+  transition: transform 0.25s cubic-bezier(.34, 1.8, .64, 1), text-shadow 0.2s;
+}
+
+.dtitle span:hover {
+  transform: translateY(-14px) scale(1.2) rotate(-5deg);
+  text-shadow: 3px 3px 0 #3ee8ff, 6px 6px 0 #ff4fa3;
+}
+
+.dtitle span:has(+ span:hover),
+.dtitle span:hover + span {
+  transform: translateY(-6px);
+}
+
+.gallery .gtitle {
+  top: calc(88px + 3vh);
+  bottom: auto;
+  z-index: 10;
+  font-family: 'Sixtyfour Convergence', 'Press Start 2P', monospace;
+  font-size: calc(clamp(22px, 4.6vw, 52px) * var(--gs) * 0.9);
+}
+
+.gallery .gtitle,
+.gallery .gtitle span,
+.gallery .gtitle span:hover,
+.detail .dtitle,
+.detail .dtitle span,
+.detail .dtitle span:hover {
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+.gallery.on .gtitle span {
+  animation: pixelin 0.5s steps(5) calc(var(--base, 0s) + var(--i) * 0.06s) backwards;
+}
+
+
+/* ===== 角色詳細頁 ===== */
+.detail {
+  --R: clamp(60px, 9vw, 120px);
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.detail.on {
+  visibility: visible;
+}
+
+.detail.nocursor {
+  cursor: none;
+}
+
+.back_btn {
+  position: absolute;
+  z-index: 5;
+  left: max(6vw, 24px);
+  top: 130px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--img-back) center / contain no-repeat;
+  color: #222;
+  font-size: 0;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(.34, 1.8, .64, 1), filter 0.2s;
+}
+
+.back_btn:hover {
+  transform: translateX(-5px) scale(1.1);
+  filter: drop-shadow(0 0 8px var(--cyan));
+}
+
+.back_btn:active {
+  transform: scale(0.92);
+}
+
+/* 公仔與放大鏡 */
+.dfig {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: min(74.263vw, 817.82px);
+  height: min(107.635vh, 1151.54px);
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  cursor: inherit;
+}
+
+.dfig > div {
+  position: absolute;
+}
+
+.dfig_base {
+  inset: 0;
+  background: center / contain no-repeat;
+}
+
+.dfig_xwrap {
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s;
+  clip-path: circle(var(--R) at var(--mx, 50%) var(--my, 50%));
+}
+
+.dfig_xray {
+  position: absolute;
+  inset: 0;
+  background: center / contain no-repeat;
+}
+
+.lens {
+  left: 0;
+  top: 0;
+  width: calc(var(--R) * 2);
+  height: calc(var(--R) * 2);
+  margin: calc(var(--R) * -1) 0 0 calc(var(--R) * -1);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.35), transparent 40%);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25), inset 0 0 18px rgba(255, 255, 255, 0.4);
+  transform: translate(var(--mx, 50%), var(--my, 50%));
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.dfig.hover .dfig_xwrap,
+.dfig.hover .lens {
+  opacity: 1;
+}
+
+/* 小卡 */
+.card_wrap {
+  position: absolute;
+  left: 14vw;
+  top: 45%;
+  z-index: 6;
+  width: min(12.8vw, 192px);
+  transform: translateY(-50%);
+  perspective: 900px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 0.72;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(.4, .2, .2, 1);
+}
+
+.card.flip {
+  transform: rotateY(180deg);
+}
+
+.card_face {
+  position: absolute;
+  inset: 0;
+  border: 3px solid #fff;
+  border-radius: 14px;
+  background: #fff center / cover no-repeat;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.card_front {
+  cursor: pointer;
+}
+
+.card_back {
+  transform: rotateY(180deg);
+}
+
+.card_text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #222;
+}
+
+#scratch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.6s;
+}
+
+.flip_btn {
+  position: absolute; right: -10px; bottom: -10px; z-index: 3;
+  width: 44px; height: 44px; padding: 0; border: 0; background: none;
+}
+.flip_btn img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.card_tag {
+  position: absolute;
+  left: -60px;
+  top: -40px;
+  z-index: 2;
+  width: 90%;
+  height: 90px;
+  border-radius: 999px;
+  background: var(--img-name-tag) left center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* 右側文字 */
+.info {
+  position: absolute;
+  left: 68vw;
+  top: 63%;
+  width: 26vw;
+}
+
+.info_chip {
+  display: inline-block;
+  padding: 4px 16px;
+  border: 2px solid var(--cyan);
+  border-radius: 999px;
+  background: #e6fffb;
+  color: #0b6b6b;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.info_text {
+  margin: 10px 0 0 4px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.8;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* 連線 */
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.lines polyline {
+  fill: none;
+  stroke: #3AFFFF;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.lines circle {
+  fill: #3AFFFF;
+}
+
+/* 詳細頁大標題 */
+.detail .dtitle {
+  bottom: 9vh;
+  font-family: 'Sixtyfour Convergence', 'Press Start 2P', monospace;
+  font-size: calc(clamp(22px, 4.6vw, 52px) * 0.72);
+}
+
+/* 進場順序 */
+.detail.on .lines polyline { animation: draw 0.9s 0.8s ease-out forwards; }
+.detail.on .lines circle { animation: fadein 0.4s 1.5s backwards; }
+.detail.on .card_wrap { animation: inL 0.8s 0.5s cubic-bezier(.2, .8, .2, 1) backwards; }
+.detail.on .card_tag { animation: tagpop 0.6s 1.1s cubic-bezier(.34, 1.8, .64, 1) backwards; }
+.detail.on .info { animation: inR 0.8s 0.7s cubic-bezier(.2, .8, .2, 1) backwards; }
+.detail.on .back_btn { animation: fadein 0.6s 0.6s backwards; }
+.detail.on .dtitle span { animation: pixelin 0.5s steps(5) calc(0.9s + var(--i) * 0.06s) backwards; }
+
+
+/* ===== 動畫 ===== */
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes wobble { 50% { transform: rotate(-8deg) scale(1.04); } }
+@keyframes twinkle { 50% { transform: scale(0.65) rotate(20deg); opacity: 0.6; } }
+@keyframes heroin { from { opacity: 0; transform: translateY(24px); } }
+
+@keyframes idle {
+  0%, 78%, 100% { transform: none; }
+  80% { transform: rotate(-3deg); }
+  84% { transform: rotate(3deg); }
+  88% { transform: rotate(-2deg); }
+  92% { transform: rotate(1.5deg); }
+  96% { transform: rotate(-0.5deg); }
+}
+
+@keyframes pop { from { opacity: 0; filter: blur(12px); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes nudgeL { 50% { transform: translateX(-6px); } }
+@keyframes nudgeR { 50% { transform: translateX(6px); } }
+@keyframes icopop { 40% { transform: scale(1.35) rotate(12deg); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes inL { from { opacity: 0; transform: translate(-40px, -50%); } }
+@keyframes inR { from { opacity: 0; transform: translateX(40px); } }
+@keyframes tagpop { from { opacity: 0; transform: translateY(10px) scale(0.8); } }
+@keyframes pixelin { from { opacity: 0; transform: translateY(-18px); clip-path: inset(0 0 100% 0); } }
+
+
+/* ===== 響應式與減少動態 ===== */
+@media (max-width: 700px) {
+  .dfig { width: 56vw; height: min(52vh, 460px); }
+  .card_wrap { width: 26vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav_item, .nav_item .ic, .nav_bar { transition-duration: 1ms; }
+  .nav_item.active .ic { animation: none; }
+}
+
+/* ===== 自訂鼠標 ===== */
+:root {
+  --cur: url('img/cursor.png') 4 4, auto;
+  --cur-hover: url('img/cursor_hover.png') 4 4, pointer;
+}
+
+html {
+  cursor: var(--cur);
+}
+
+a, button, .book, .bag, .fig, .cd, .card_front, .good_img, .nav_item, .arrow, .back_btn, .flip_btn, .next_btn {
+  cursor: var(--cur-hover) !important;
+}
+
+/* ===== 第三、五頁共用 ===== */
+.sub {
+  position: fixed; inset: 0; z-index: 65;
+  opacity: 0; visibility: hidden;
+  transition: opacity .5s, visibility .5s;
+  font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+}
+.sub.show { opacity: 1; visibility: visible; }
+.sub button { border: 0; font-family: inherit; }
+
+/* ===== 心動玩樂 ===== */
+#playPage { background: linear-gradient(to top, #FDFFE4 20%, #fff); }
+#playPage .star i { background-image: url('img/star_blue.png'); }
+.play_list { position: absolute; inset: 0; touch-action: pan-y; }
+#playPage { --u: min(1vw, 1.5vh)*1.08; }   /* 整頁縮放基準 */
+
+.play_card {
+  position: absolute; left: 50%; padding: 0; background: none;
+  top: calc(50% - 1.7 * var(--u));     /* 中間卡片高低 */
+  width: calc(27.1 * var(--u));        /* 卡片大小 */
+  aspect-ratio: 237 / 291;
+  /* 30.8=左右間距，5.1=兩側比中間低多少，.845=兩側大小 */
+  transform: translate(calc(-50% + var(--d) * 30.8 * var(--u)), calc(-50% + 5.1 * var(--u))) scale(.845);
+  transition: transform .6s cubic-bezier(.34,1.3,.64,1), opacity .4s, filter .4s;
+}
+.play_card.sel { transform: translate(-50%, -50%); filter: drop-shadow(0 0 18px var(--glow)); }
+.play_card.hid { opacity: 0; pointer-events: none; }
+
+.play_base, .play_label, .play_clip, .play_folder { position: absolute; inset: 0; display: block; }
+.play_base, .play_label, .play_folder { background: center / 100% 100% no-repeat; }
+.play_clip { overflow: hidden; border-radius: 12%; z-index: 2; }  /* 資料夾層 */
+.play_card .play_label {
+  inset: auto;
+  left: 10%; top: 80%;
+  width: 90%; height: 10%;
+  background-size: auto 60%;
+  background-position: left center;
+  z-index: 3;
+}
+#playPage .play_info h2,
+#playPage .play_info p { font-family: 'Zen Maru Gothic', sans-serif; font-weight: 700; }
+
+.play_folder { transition: transform .6s cubic-bezier(.34,1.2,.64,1); }
+.play_card.sel .play_folder { transform: translateY(55%); }       /* 放下的距離 */
+
+.play_info { position: absolute; left: 0; right: 0; top: calc(50% + 17.4 * var(--u)); text-align: center; }
+.play_info h2 { margin: 0 0 calc(.4 * var(--u)); color: #a3105f; font-size: calc(1.75 * var(--u)); white-space: pre-line; }
+.play_info p { margin: 0; font-size: calc(1.2 * var(--u)); line-height: 1.6; white-space: pre-line; }
+
+/* ===== 音樂分享 ===== */
+#musicPage { background: linear-gradient(to top, #FFC8E6 10%, #fff 90%); }
+#musicPage .star i { background-image: url('img/star_pink.png'); }
+.music_wrap { position: absolute; inset: 0; }
+
+.player {
+  position: absolute; left: 28.6%; top: 56.5%;   /* 播放器中心位置 */
+  translate: -50% -50%;
+  width: min(51.7vw, 77vh);                      /* 整體大小 */
+  aspect-ratio: 503 / 481;                       /* 換成你合成圖的寬 / 高 */
+  background: url('img/player_bg.png') center / contain no-repeat;
+  container-type: inline-size;
+}
+.player_cover {
+  position: absolute; left: 21.9%; top: 7.9%; width: 53.9%; aspect-ratio: 271 / 252;
+  border-radius: 8%; background: center / cover no-repeat;
+}
+.player_head { position: absolute; left: 24.3%; right: 27.6%; top: 62.5%; display: flex; justify-content: space-between; align-items: center; }
+.player b { display: block; font-size: 3.8cqw; color: #2b6668; }
+.player small { display: block; font-size: 2.2cqw; color: #6a8c8e; }
+
+.heart, .pl_btn { background: center / contain no-repeat; }
+.heart { width: 4.4cqw; height: 4.4cqw; flex-shrink: 0; background-image: url('img/ic_heart.png'); }
+.heart.on { background-image: url('img/ic_heart_on.png'); }
+
+/* 控制鈕 */
+.pl_row { position: absolute; left: 48.5%; top: 81.3%; translate: -50% -50%; display: flex; align-items: center; gap: 4.6cqw; }
+.pl_btn { width: 4.8cqw; height: 5.4cqw; }
+.pl_prev { background-image: url('img/ic_prev.png'); }
+.pl_next { background-image: url('img/ic_next.png'); }
+.sub .pl_play {
+  position: relative; width: 9.4cqw; height: 9.4cqw;
+  border: 2px solid #3ee8ff; border-radius: 50%; background: #fff;
+}
+.pl_play::before {               /* 暫停中：顯示三角形 */
+  content: ''; position: absolute; left: 36%; top: 29%; width: 36%; height: 42%;
+  background: #16d3df; clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.pl_play.playing::before {
+  left: 34%; top: 29%; width: 32%; height: 42%;       /* 兩條線的範圍 */
+  clip-path: none;
+  background: linear-gradient(to right, #16d3df 0 34%, transparent 34% 66%, #16d3df 66%); /* 34% 66% 控制中間空隙 */
+}
+
+/* 拉條 */
+#seek { position: absolute; left: 23.1%; width: 51.1%; top: 74.6%; translate: 0 -50%; margin: 0; height: 16px; -webkit-appearance: none; appearance: none; background: transparent; }
+#seek::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, #22cfe0 var(--p, 0%), #9fe8ee var(--p, 0%)); }
+#seek::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; background: url('img/ic_thumb.png') center / contain no-repeat; }
+#seek::-moz-range-track { height: 2px; background: #9fe8ee; }
+#seek::-moz-range-thumb { width: 12px; height: 12px; border: 0; background: url('img/ic_thumb.png') center / contain no-repeat; }
+
+/* 曲目 */
+.songs { position: absolute; left: 75.3%; top: 53.5%; translate: -50% -50%; width: 28.7vw; display: flex; flex-direction: column; gap: 4.2vh; }
+.sub .song {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  height: 9vh; padding: 0 1.8vw;
+  border: 2px solid #fff; border-radius: 999px;
+  background: #ffbcdd; color: #ffe3f1;
+  font-size: 1.2vw; font-weight: 800; text-align: left;
+  transition: transform .3s, box-shadow .3s, background .3s;
+}
+.sub .song.on { background: #ff9bd0; color: #fff; transform: scale(1.26); box-shadow: 0 5px 8px rgba(120, 50, 90, .3); }
+.song small { font-size: .95em; }
+.song.on span::before {
+  content: ''; display: inline-block; width: 1.2em; height: 1.2em; margin-right: .3em; vertical-align: -.2em;
+  background: url('img/ic_note.png') center / contain no-repeat;
+}
+.play_card, .song, .pl_btn, .heart, #seek { cursor: var(--cur-hover) !important; }
+
+.wipe { background: none; }
+.wipe::before {
+  --down: 25vh;                 /* 愛心往下移多少 */
+  content: ''; position: absolute; left: 0; right: 0; top: 0;
+  height: calc(100% + var(--down) * 2);
+  background: url('img/heartBG.png') center / cover no-repeat;
+}
+.play_card.sel .play_folder {
+  filter: drop-shadow(0 -4px 6px rgba(0, 70, 80, .45)) brightness(1.12);
+}
+
+/* ===== 四格照相館 ===== */
+#photoPage { --u: min(1vw, 1.5vh); background: linear-gradient(#ffc4e6, #fff0f8 45%, #ffbfe1); }
+#photoPage .star i { background-image: url('img/star_cream.png'); }
+.pstage { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(100 * var(--u)); height: calc(66.7 * var(--u)); }
+.pstage > * { position: absolute; }
+
+/* 照片條：left/top/width 是編輯狀態，.shoot 是拍照狀態 */
+.strips { left: 38.6%; top: 12%; width: 23%; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5%;
+  transition: left .7s cubic-bezier(.4,0,.2,1), top .7s cubic-bezier(.4,0,.2,1), width .7s cubic-bezier(.4,0,.2,1); }
+.shoot .strips { left: 62.8%; top: 18%; width: 28.4%; }
+.strip { position: relative; aspect-ratio: 57.5 / 172; container-type: inline-size;
+  background: var(--bg) center / 100% 100% no-repeat; }
+.slot { position: absolute; left: 6%; width: 88%; height: 19.5%; background: #000 center / cover no-repeat; }
+.slot:nth-child(1) { top: 4%; }
+.slot:nth-child(2) { top: 25.3%; }
+.slot:nth-child(3) { top: 46.6%; }
+.slot:nth-child(4) { top: 67.9%; }
+.st_txt { position: absolute; font-size: 6.5cqw; font-style: normal; white-space: nowrap; }
+.st_top { left: 7%; top: .6%; }
+.st_bot { right: 6%; top: 89%; }
+.stk { position: absolute; width: 28%; aspect-ratio: 1; translate: -50% -50%; background: center / contain no-repeat; }
+.stk_a { left: 78%; top: 39.5%; }     /* 貼紙位置 */
+.stk_b { left: 22%; top: 63%; }
+
+/* 相機 */
+.booth_cam { left: 12%; top: 23.7%; width: 45.6%; aspect-ratio: 228 / 164;
+  background: url('img/camera.png') center / 100% 100% no-repeat;
+  opacity: 0; transform: translateX(-6%); pointer-events: none;
+  transition: opacity .6s .15s, transform .7s .15s cubic-bezier(.4,0,.2,1); }
+.shoot .booth_cam { opacity: 1; transform: none; }
+.cam_screen { position: absolute; left:12%; top: 21%; width: 72%; height: 67%; overflow: hidden; border-radius: 1.2u; background: #fff; border-radius: calc(1.2 * var(--u)); }
+.cam_screen video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.cam_screen p { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; padding: 8%; font-size: calc(1.3 * var(--u)); color: #c64a93; }
+.cam_btns { left: 18.8%; top: 77%; width: 33%; display: flex; gap: 4%;
+  opacity: 0; pointer-events: none; transition: opacity .5s .3s; }
+.shoot .cam_btns { opacity: 1; pointer-events: auto; }
+.sub .pill { flex: 1; display: flex; align-items: center; justify-content: center; gap: .5em;
+  height: calc(4.8 * var(--u)); border: 1.5px solid #ff8fc8; border-radius: 999px;
+  background: linear-gradient(#fff, #ffe3f3); color: #c64a93; font-size: calc(1.5 * var(--u)); font-weight: 800; }
+.pill img { height: 1.2em; }
+
+/* 下方設定區 */
+.ptabs, .ppanel, .shoot_btn { transition: opacity .4s, transform .5s; }
+.shoot .ptabs, .shoot .ppanel, .shoot .shoot_btn { opacity: 0; pointer-events: none; transform: translateY(8%); }
+.ptabs { left: 11.2%; top: 65.9%; display: flex; gap: .6%; }
+.sub .ptab { display: flex; align-items: center; justify-content: center; gap: .4em;
+  width: calc(11.4 * var(--u)); height: calc(4.8 * var(--u)); border-radius: calc(1.2 * var(--u)) calc(1.2 * var(--u)) 0 0;
+  background: #ffd3ea; color: #e48cbf; font-size: calc(1.3 * var(--u)); font-weight: 800; }
+.sub .ptab.on { background: #fff; color: #c64a93; }
+.ptab img { height: 1.3em; }
+.ppanel { left: 10%; top: 70.7%; width: 75.2%; height: 21.6%; padding: 1.2% 1.8%;
+  background: #fff; border-radius: calc(2.2 * var(--u)); box-shadow: 0 4px 10px rgba(200, 80, 150, .12); }
+.pp { display: none; height: 100%; }
+.pp.on { display: flex; gap: 2.4%; }
+#ppSticker.on { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: calc(11.4 * var(--u)); gap: 2.4%; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ffb3da transparent; }
+.sub .opt { flex: 1; min-width: 0; border: 0; padding: 0; background: transparent center / contain no-repeat; }
+#ppSticker .opt { flex: none; }
+.sub .opt.sel { filter: drop-shadow(0 0 6px #3ee8ff); }  /* 6px＝選中的藍光大小 */
+
+/* 文字面板 */
+.pp.on#ppText { gap: 3%; }
+.form { flex: 1.6; display: flex; flex-direction: column; justify-content: space-between; }
+.form label { display: flex; align-items: center; gap: 3%; height: 27%; font-size: calc(1.2 * var(--u)); color: #c64a93; }
+.form i { flex: none; width: 15%; text-align: center; font-style: normal; font-weight: 800; background: #ffc6e2; color: #fff; border-radius: 999px; padding: .3em 0; }
+.form input[type=text], .form input:not([type]), .form select { flex: 1; min-width: 0; height: 100%; padding: 0 .8em; border: 1px solid #ffc6e2; border-radius: 999px; background: #fff; color: #444; font: inherit; }
+.form input[type=color] { width: 2.4em; height: 100%; padding: 0; border: 0; background: none; }
+.txt_preview { flex: 1; display: grid; place-items: center; overflow: hidden; border: 1.5px solid #ffc6e2; border-radius: calc(1.6 * var(--u)); font-size: calc(4.6 * var(--u)); white-space: nowrap; }
+
+.shoot_btn { left: 86.8%; top: 77%; width: 5.6%; aspect-ratio: 1; padding: 0; border-radius: 50%; background: none; }
+.shoot_btn img { width: 100%; display: block; }
+
+.opt, .ptab, .pill, .shoot_btn { cursor: var(--cur-hover) !important; }
+
+.nav_links { position: absolute; left: 50%; top: 32px; height: 44px; translate: -50% 0;
+  gap: clamp(14px, 4.4vw, 70px); }               /* 五項間距 */
+.nav_item { font-size: clamp(16px, 1.4vw, 20px); } /* 字大小 */
+.nav_icons { display: flex; align-items: center; height: 44px; gap: 18px; } /* 18px=icon 間距 */
+.nav_icons img { height: 22px; }                   /* icon 大小 */
+.nav_bar { display: none; }                        /* 圖中沒有底線 */
+
+.intro { position: fixed; inset: 0; z-index: 300;
+  background: url('img/intro.png') center / cover no-repeat;
+  animation: introOut 0.8s 0.8s forwards; }   /* 1.2s=淡出多久，1.5s=先停多久 */
+@keyframes introOut { to { opacity: 0; visibility: hidden; } }
+
+html.mycur, html.mycur *, html.mycur #seek { cursor: none !important; }  /* 藏系統鼠標 */
+#myCursor { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; display: none; }
+html.mycur #myCursor { display: block; }
+#myCursor img { display: none; width: 80px; translate: -50% -50%; }  /* 大小、對準點 */
+#myCursor .c_normal,
+#myCursor.hover .c_hover,
+#myCursor.down .c_click { display: block; }
+#myCursor.hover .c_normal, #myCursor.down .c_normal, #myCursor.down .c_hover { display: none; }
+body:has(.detail.nocursor) #myCursor { opacity: 0; }  /* 放大鏡時藏起來 */
+
+/* ===== 分頁轉場 ===== */
+@property --hole { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.t_box { position: fixed; inset: 0; z-index: 90; overflow: hidden; perspective: 1800px; }
+.t_box > div { position: absolute; }
+body.jumping .sub { transition: none; }
+.t_page { inset: 0; backface-visibility: hidden;
+  background: radial-gradient(circle, #ffffff8c 17%, #0000 18%) 0 0 / 34px 34px #ff88ca; }
+.t_back { inset: 0; background: #ffd3ea; }
+.t_folder { width: 26vw; aspect-ratio: 237 / 291; background: center / 100% 100% no-repeat; }
+.t_curtain { inset: 0; background: linear-gradient(#ffc4e6, #fff0f8 45%, #ffbfe1); }
+.t_star { position: absolute; width: 4vw; height: 4vw; background: url('img/star_cream.png') center / contain no-repeat; }
+.t_hole { left: 50%; top: 50%; translate: -50% -50%; border: 4px solid #fff; border-radius: 12px; }
+.t_eq { position: absolute; left: 0; right: 0; bottom: 100%; height: 70px; display: flex; align-items: flex-end; gap: 4px; }
+.t_wave { flex: 1; height: 100%; border-radius: 99px 99px 0 0; background: #ff9bd0;
+  transform-origin: bottom; animation: eq .6s ease-in-out infinite alternate; }
+@keyframes eq { from { transform: scaleY(.2); } }
+
+.t_iris { inset: 0; }
+.t_iris svg { display: block; width: 100%; height: 100%; }
+.t_iris polygon { stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }  /* 白邊粗細 */
+.t_iris polygon:nth-of-type(4n+1) { fill: #ffb3da; }  /* 粉 */
+.t_iris polygon:nth-of-type(4n+2) { fill: #fff1a8; }  /* 奶黃 */
+.t_iris polygon:nth-of-type(4n+3) { fill: #c4f2cf; }  /* 薄荷 */
+.t_iris polygon:nth-of-type(4n)   { fill: #b5ecf7; }  /* 水藍 */
+
+  .t_box .t_bar { top: -7vw; bottom: -7vw; width: calc(12.5% + 1px); border-radius: 99px; background: #ff9bd0; }
+.t_box .t_bar:nth-child(even) { background: #ffbcdd; }
+.t_box .t_heart { inset: 0; }
+.t_heart::before { content: ''; position: absolute; left: 0; right: 0; top: 0;
+  height: calc(100% + 50vh); background: url('img/heartBG.png') center / cover no-repeat; }
+.peel {
+  position: absolute; right: 0; bottom: 0;
+  width: 44px; height: 44px;
+  background: linear-gradient(to bottom right, #ffc6e2, #fff 50%, #a3105f 50%);
+  border-radius: 10px 0 6px 0;
+  box-shadow: -3px -3px 8px rgba(0, 0, 0, .25);
+  animation: peel 1.6s ease-in-out infinite;
+}
+@keyframes peel { 50% { width: 64px; height: 64px; } }
+
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: #e9b8d3; transition: transform .3s, background .3s; }
+.dots i.on { background: #a3105f; transform: scale(1.3); }
+
+.hero_right p, .info_chip, .info_text, .card_text,
+.play_info p, .cam_screen p {
+  font-family: 'Zen Maru Gothic', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+.detail .dtitle { font-family: 'Sixtyfour', monospace; }
+
+#photoPage, #photoPage input, #photoPage select, #photoPage p { font-family: 'Zen Maru Gothic', sans-serif; }
+.stk { touch-action: none; }
+
+.menu_btn, .m_info, .m_footer, .page_tag, .nav_links .nav_icons { display: none; }
+
+@media (max-width: 700px) {
+  :root { --bk: min(92vw, 42dvh); }   /* 書的大小 */
+  /* 必須允許文件垂直捲動：go()/jump() 依靠 scrollY 切換五個頁面 */
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: none;
+  }
+  body { min-height: 500vh; }
+  .track { height: 500vh; pointer-events: none; }
+
+  /* 導覽列、選單、頁面標籤 */
+  nav { height: 64px; padding: 0 16px; align-items: center; background: linear-gradient(#ffc4e6, #fff); }
+  .menu_btn { display: block; position: relative; z-index: 2; padding: 0; border: 0; background: none; color: #a3105f; font-size: 22px; pointer-events: auto; }
+  .menu_btn::before { content: '☰'; }
+  .menu .menu_btn::before { content: '✕'; }
+  .nav_logo { position: absolute; left: 50%; translate: -50% 0; }
+  .nav_logo img { height: 30px; }
+  .nav_icons { gap: 10px; }
+  .nav_icons img { height: 16px; }
+  .nav_links {
+    position: fixed;
+    z-index: 101;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(82vw, 320px);
+    height: auto;
+    translate: -105% 0;
+    visibility: hidden;
+    transition: translate .3s ease, visibility .3s;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 22px;
+    padding: calc(88px + env(safe-area-inset-top)) 28px 32px;
+    background: #fff;
+    box-shadow: 12px 0 35px rgba(163, 16, 95, .12);
+    pointer-events: auto;
+    overflow-y: auto;
+  }
+  .menu .nav_links {
+    translate: 0 0;
+    visibility: visible;
+    box-shadow: 0 0 0 100vmax rgba(255,255,255,.72), 12px 0 35px rgba(163,16,95,.12);
+  }
+  .nav_links .nav_item { width: 100%; font-size: 20px; }
+  .nav_links::before { content: ''; flex: 0 0 60px; width: 150px; height: 60px; background: url('img/logo.png') center / contain no-repeat; }
+  .nav_links .nav_icons { display: flex; flex: 0 0 auto; margin-top: 20px; width: 100%; gap: 22px; }
+  .nav_links .nav_icons a { display: block; }
+  .nav_links .nav_icons img { height: 22px; }
+  .page_tag { display: flex; position: fixed; left: 0; right: 0; top: 64px; height: 34px; z-index: 99; background: #fffef4; pointer-events: none; }
+  .page_tag b { display: flex; align-items: center; gap: 6px; padding: 0 22px; border-radius: 0 16px 0 0; background: #fff8cc; color: #a3105f; font-size: 14px; }
+  .page_tag img { height: 14px; }
+  body[data-title="心動玩樂"] .page_tag b { background: #d9fbff; }
+  body[data-title="音樂分享"] .page_tag b { background: #ffd9ec; }
+
+  /* 專輯介紹 */
+  .hero_right { left: 6%; top: 108px; width: 88%; }
+  .hero_right p { font-size: 12px; margin: 4px 0; }
+  .pill_concept { padding: 0; border: 0; background: none; font-size: 0; -webkit-text-stroke: 0; }
+  .pill_concept::after { content: '專輯概念'; font-size: 13px; color: #e0529f; }
+  .hero_left { top: auto; bottom: calc(38dvh + var(--bk) * .44 + 8px); left: 0; right: 0; margin: auto; width: 120px; gap: 2px; }
+  .pill_dark { font-size: 10px; padding: 3px 10px; white-space: nowrap; }
+  .sticker_wrap { display: none; }
+  .stage { transform: translateY(12dvh); }   /* 書往下移多少 */
+  .book { width: var(--bk); }
+  .book.closed { transform: translateX(-31%) scale(1.25); }
+  .caption { font-size: 13px; opacity: 1; }
+  body:not(.opened) .caption { font-size: 0; }
+  body:not(.opened) .cap_a { display: none; }
+  .m_footer { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    position: fixed; left: 0; right: 0; bottom: 0; height: 70px; z-index: 3; background: #ffa9d6; color: #a3105f; font-size: 11px; font-weight: 800; }
+  .m_footer img { height: 22px; }
+
+  /* CD 周邊 */
+  .good { width: 90vw; }
+  .good_card { left: 50%; top: -28vh; bottom: 28vh; }
+  .good_sticker { left: 50%; top: 28vh; bottom: -28vh; }
+  .good_label { top: calc(50% + 12vh); }
+  .good_cd .good_label { top: calc(50% + 13vh); }
+  .card_pair { height: 22vh; }
+  .good_sticker .good_img img { height: 22vh; }
+  .fly .cd { width: 50vw; }
+  .cdback { position: fixed; z-index: 55; right: 16px; top: 106px; }
+
+  /* 角色選擇 */
+  .fig { width: 70vw; height: 66vw; top: 50%;
+    transform: translate(calc(-50% + var(--d) * 47vw), -50%) scale(calc(1 - var(--d) * var(--d) * .55)); }
+  .fig_btn { top: calc(100% + 24px); width: 50vw; height: 34px; gap: 8px; font-size: 13px; }
+  .fig_btn::after { width: 18px; height: 18px; font-size: 16px; }
+
+  /* 角色頁 */
+  .detail { overflow-y: auto; overscroll-behavior: contain; }
+  .lines, .lens { display: none; }
+  .back_btn { left: 16px; top: 112px; width: 32px; height: 32px; }
+  .detail .dtitle { top: 118px; bottom: auto; font-size: 20px; }
+  .dfig { width: 92vw; height: 92vw; top: calc(150px + 46vw); touch-action: pan-y; }
+  .dfig_base { clip-path: inset(0 50% 0 0); }              /* 左半：角色 */
+  .dfig_xwrap { opacity: 1; clip-path: inset(0 0 0 50%); } /* 右半：透視 */
+  .info { left: 8vw; top: calc(160px + 92vw); width: 84vw; text-align: center; }
+  .info_text { font-size: 13px; }
+  .card_wrap { left: 24vw; top: calc(370px + 92vw); width: 52vw; transform: none; padding-bottom: 40px; }
+  .card_tag { left: -8px; top: -28px; height: 52px; }
+  .detail.on .card_wrap, .detail.on .info { animation: fadein .6s .5s backwards; }
+
+  /* 心動玩樂 */
+  #playPage, #photoPage, #musicPage { overflow-y: auto; overscroll-behavior: contain; }
+  .play_list { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding: 120px 8vw 40px; }
+  #playPage .play_card { position: relative; left: auto; top: auto; flex-shrink: 0; width: 64vw; transform: none; filter: none; opacity: 1; pointer-events: auto; }
+  #playPage .play_folder { transform: none; }
+  .m_info { display: block; text-align: center; margin: 12px 0 36px; font-family: 'Zen Maru Gothic', sans-serif; white-space: pre-line; }
+  .m_info h2 { margin: 0 0 6px; font-size: 14px; color: #a3105f; }
+  .m_info p { margin: 0; font-size: 12px; line-height: 1.7; }
+  #playPage .play_info { display: none; }
+
+  /* 四格照相 */
+  #photoPage { --u: 2.4vw; }
+  .pstage { left: 0; top: 0; translate: none; width: 100%; height: 100%; }
+  .strips { left: 25%; top: 116px; width: 50%; }
+  .shoot_btn { left: calc(50% - 22px); top: calc(128px + 77vw); width: 44px; }
+  .ptabs { left: 5%; top: calc(182px + 77vw); }
+  .sub .ptab { width: 27vw; }
+  .ppanel { left: 5%; width: 90%; top: calc(182px + 77vw + 4.8 * var(--u)); height: 58vw; padding: 3%; }
+  #ppBg.on { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  #photoPage #ppText.on { flex-direction: column-reverse; }
+  #ppSticker.on { grid-auto-rows: 20vw; }
+  .booth_cam { left: 5%; top: 112px; width: 90%; }
+  .cam_btns { left: 15%; width: 70%; top: calc(122px + 65vw); }
+  .shoot .strips { left: 22%; top: calc(180px + 65vw); width: 56%; }
+
+  /* 音樂分享 */
+  .player { left: 50%; top: calc(120px + 42vw); width: 84vw; }
+  .songs { left: 50%; top: calc(130px + 85vw); translate: -50% 0; width: 76vw; gap: 10px; padding-bottom: 30px; }
+  .sub .song { flex-shrink: 0; height: 46px; padding: 0 18px; font-size: 13px; }
+  .sub .song.on { transform: scale(1.08); }
+}
