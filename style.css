@@ -1495,9 +1495,7 @@ body.jumping .sub { transition: none; }
 .menu_btn, .m_info, .m_footer, .page_tag, .nav_links .nav_icons { display: none; }
 
 @media (max-width: 700px) {
-  .m_footer {
-    display: none !important;
-}
+
       .cdback {
         display: none !important;
     }
@@ -1703,5 +1701,8 @@ body.jumping .sub { transition: none; }
 
 #photoPage .ppanel {
     z-index: 4;
+}
+  .m_footer {
+    display: none !important;
 }
 }
