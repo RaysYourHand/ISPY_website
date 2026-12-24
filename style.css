@@ -1339,7 +1339,7 @@ a, button, .book, .bag, .fig, .cd, .card_front, .good_img, .nav_item, .arrow, .b
 .st_txt { position: absolute; font-size: 6.5cqw; font-style: normal; white-space: nowrap; }
 .st_top { left: 7%; top: .6%; }
 .st_bot { right: 6%; top: 89%; }
-.stk { position: absolute; width: 28%; aspect-ratio: 1; translate: -50% -50%; background: center / contain no-repeat; }
+.stk { position: absolute; width: 38%; aspect-ratio: 1; translate: -50% -50%; background: center / contain no-repeat; }
 .stk_a { left: 78%; top: 39.5%; }     /* 貼紙位置 */
 .stk_b { left: 22%; top: 63%; }
 
@@ -1349,7 +1349,7 @@ a, button, .book, .bag, .fig, .cd, .card_front, .good_img, .nav_item, .arrow, .b
   opacity: 0; transform: translateX(-6%); pointer-events: none;
   transition: opacity .6s .15s, transform .7s .15s cubic-bezier(.4,0,.2,1); }
 .shoot .booth_cam { opacity: 1; transform: none; }
-.cam_screen { position: absolute; left:12%; top: 21%; width: 72%; height: 67%; overflow: hidden; border-radius: 1.2u; background: #fff; border-radius: calc(1.2 * var(--u)); }
+.cam_screen { position: absolute; left:9%; top: 23%; width: 71%; height: 64%; overflow: hidden; border-radius: 1.2u; background: #fff; border-radius: calc(1.2 * var(--u)); }
 .cam_screen video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
 .cam_screen p { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; text-align: center; padding: 8%; font-size: calc(1.3 * var(--u)); color: #c64a93; }
 .cam_btns { left: 18.8%; top: 77%; width: 33%; display: flex; gap: 4%;
@@ -1590,7 +1590,12 @@ body.jumping .sub { transition: none; }
   /* 四格照相 */
   #photoPage { --u: 2.4vw; }
   .pstage { left: 0; top: 0; translate: none; width: 100%; height: 100%; }
-  .strips { left: 25%; top: 116px; width: 50%; }
+.strips {
+    left: 37.5%;
+    top: 116px;
+    width: 25%;
+    grid-template-columns: 1fr;
+}
   .shoot_btn { left: calc(50% - 22px); top: calc(128px + 77vw); width: 44px; }
   .ptabs { left: 5%; top: calc(182px + 77vw); }
   .sub .ptab { width: 27vw; }
@@ -1600,7 +1605,11 @@ body.jumping .sub { transition: none; }
   #ppSticker.on { grid-auto-rows: 20vw; }
   .booth_cam { left: 5%; top: 112px; width: 90%; }
   .cam_btns { left: 15%; width: 70%; top: calc(122px + 65vw); }
-  .shoot .strips { left: 22%; top: calc(180px + 65vw); width: 56%; }
+ .shoot .strips {
+    left: 36%;
+    top: calc(180px + 65vw);
+    width: 28%;
+}
 
   /* 音樂分享 */
   .player { left: 50%; top: calc(120px + 42vw); width: 84vw; }

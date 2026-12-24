@@ -1012,9 +1012,9 @@ const BGS = [   // thumb=下方選項小圖，strip=照片條底圖（含底部 
   { thumb: 'img/bgopt_pink.png',   strip: 'img/strip_pink.png' }
 ];
 const STICKERS = ['img/stk1.png', 'img/stk2.png', 'img/stk3.png', 'img/stk4.png', 'img/stk5.png', 'img/stk6.png'];
-const photo = { bg: 0, stk: 1, text: 'SAKUYA', font: "'ZCOOL QingKe HuangYou', sans-serif", color: '#cd8093', shots: Array(8).fill(null), n: 0 };
+const photo = { bg: 0, stk: 1, text: 'SAKUYA', font: "'ZCOOL QingKe HuangYou', sans-serif", color: '#cd8093', shots: Array(4).fill(null), n: 0 };
 
-const strips = [0, 1].map(() => {
+const strips = [0].map(() => {
   const s = document.createElement('div');
   s.className = 'strip';
      s.innerHTML = '<b class="slot"></b>'.repeat(4) + '<i class="st_txt st_top"></i><i class="st_txt st_bot"></i>';
@@ -1049,14 +1049,12 @@ function addSticker(src) {
   el.className = 'stk';
   el.dataset.src = src;
   setBg(el, src);
-  el.style.left = '50%'; el.style.top = '45%';
+  el.style.left = '50%'; el.style.top = '50%';
   strips[0].appendChild(el);
 
   const move = (e) => {
-    const mid = strips[1].getBoundingClientRect().left;
-    const s = strips[e.clientX < mid ? 0 : 1];
-    const r = s.getBoundingClientRect();
-    if (el.parentElement !== s) s.appendChild(el);
+const s = strips[0];
+const r = s.getBoundingClientRect();
     el.style.left = (e.clientX - r.left) / r.width * 100 + '%';
     el.style.top = (e.clientY - r.top) / r.height * 100 + '%';
   };
@@ -1115,7 +1113,8 @@ function stopCam() {
   $('camVideo').srcObject = null;
 }
 function enterShoot() {
-  photo.shots = Array(8).fill(null);; photo.n = 0;
+photo.shots = Array(4).fill(null);
+photo.n = 0;
   renderStrips();
   $('photoPage').classList.add('shoot');
   
