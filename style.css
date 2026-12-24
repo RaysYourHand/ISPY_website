@@ -34,7 +34,7 @@ nav {
   position: fixed;
   top: 0; left: 0; right: 0;
   height: 88px;
-  padding: 32px 64px 0;
+  padding: 24px 64px 0;
   z-index: 100;
   display: flex;
   justify-content: space-between;
@@ -1336,7 +1336,15 @@ a, button, .book, .bag, .fig, .cd, .card_front, .good_img, .nav_item, .arrow, .b
 .slot:nth-child(2) { top: 25.3%; }
 .slot:nth-child(3) { top: 46.6%; }
 .slot:nth-child(4) { top: 67.9%; }
-.st_txt { position: absolute; font-size: 6.5cqw; font-style: normal; white-space: nowrap; }
+.st_txt {
+    position: absolute;
+    font-size: 9cqw;
+    font-weight: 900;
+    font-style: normal;
+    white-space: nowrap;
+    letter-spacing: .04em;
+    text-shadow: 0 1px 2px rgba(180, 80, 140, .12);
+}
 .st_top { left: 7%; top: .6%; }
 .st_bot { right: 6%; top: 89%; }
 .stk { position: absolute; width: 38%; aspect-ratio: 1; translate: -50% -50%; background: center / contain no-repeat; }
@@ -1363,7 +1371,7 @@ a, button, .book, .bag, .fig, .cd, .card_front, .good_img, .nav_item, .arrow, .b
 /* 下方設定區 */
 .ptabs, .ppanel, .shoot_btn { transition: opacity .4s, transform .5s; }
 .shoot .ptabs, .shoot .ppanel, .shoot .shoot_btn { opacity: 0; pointer-events: none; transform: translateY(8%); }
-.ptabs { left: 11.2%; top: 65.9%; display: flex; gap: .6%; }
+.ptabs { left: 11.2%; top: 63.5%; display: flex; gap: .6%; }
 .sub .ptab { display: flex; align-items: center; justify-content: center; gap: .4em;
   width: calc(11.4 * var(--u)); height: calc(4.8 * var(--u)); border-radius: calc(1.2 * var(--u)) calc(1.2 * var(--u)) 0 0;
   background: #ffd3ea; color: #e48cbf; font-size: calc(1.3 * var(--u)); font-weight: 800; }
@@ -1392,7 +1400,7 @@ a, button, .book, .bag, .fig, .cd, .card_front, .good_img, .nav_item, .arrow, .b
 
 .opt, .ptab, .pill, .shoot_btn { cursor: var(--cur-hover) !important; }
 
-.nav_links { position: absolute; left: 50%; top: 32px; height: 44px; translate: -50% 0;
+.nav_links { position: absolute; left: 50%; top: 24px; height: 44px; translate: -50% 0;
   gap: clamp(14px, 4.4vw, 70px); }               /* 五項間距 */
 .nav_item { font-size: clamp(16px, 1.4vw, 20px); } /* 字大小 */
 .nav_icons { display: flex; align-items: center; height: 44px; gap: 18px; } /* 18px=icon 間距 */
@@ -1470,6 +1478,9 @@ body.jumping .sub { transition: none; }
 .menu_btn, .m_info, .m_footer, .page_tag, .nav_links .nav_icons { display: none; }
 
 @media (max-width: 700px) {
+      .cdback {
+        display: none !important;
+    }
   :root { --bk: min(92vw, 42dvh); }   /* 書的大小 */
   /* 必須允許文件垂直捲動：go()/jump() 依靠 scrollY 切換五個頁面 */
   html, body {
@@ -1609,6 +1620,49 @@ body.jumping .sub { transition: none; }
     left: 36%;
     top: calc(180px + 65vw);
     width: 28%;
+}
+/* PHOTO DOWNLOAD */
+.download_btn {
+    position: absolute;
+    left: 50%;
+    top: 95%;
+    translate: -50% 0;
+
+    padding: 10px 25px;
+    border: 1.5px solid #ff8fc8;
+    border-radius: 999px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #ffe3f3
+    );
+
+    color: #c64a93;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    box-shadow: 0 3px 10px rgba(220, 100, 170, .15);
+    cursor: pointer;
+    z-index: 20;
+    transition: .25s;
+}
+
+.download_btn span {
+    color: #ff8fc8;
+    margin: 0 5px;
+}
+
+.download_btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(220, 100, 170, .25);
+}
+
+.download_btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
 }
 
   /* 音樂分享 */

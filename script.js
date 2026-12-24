@@ -1032,6 +1032,144 @@ function renderStrips() {
   });
 }
 
+// ===== 下載四格照片 =====
+
+function loadPhotoImage(src) {
+    return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+    });
+}
+
+async function downloadPhotoStrip() {
+
+    if (photo.shots.length < 4 ||
+        photo.shots.some(s => !s)) {
+        alert('請先完成四張照片！');
+        return;
+    }
+
+    const strip = strips[0];
+    const rect = strip.getBoundingClientRect();
+
+    const scale = 3;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(rect.width * scale);
+    canvas.height = Math.round(rect.height * scale);
+
+    const ctx = canvas.getContext('2d');
+
+    ctx.scale(scale, scale);
+
+    // 1. 照片條背景
+    const bg = await loadPhotoImage(BGS[photo.bg].strip);
+    ctx.drawImage(bg, 0, 0, rect.width, rect.height);
+
+    // 2. 四張照片
+    const slots = [...strip.querySelectorAll('.slot')];
+
+    for (let i = 0; i < 4; i++) {
+
+        const img = await loadPhotoImage(photo.shots[i]);
+        const r = slots[i].getBoundingClientRect();
+
+        const x = r.left - rect.left;
+        const y = r.top - rect.top;
+
+        // cover 裁切
+        const ratio = Math.max(
+            r.width / img.width,
+            r.height / img.height
+        );
+
+        const w = img.width * ratio;
+        const h = img.height * ratio;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, r.width, r.height);
+        ctx.clip();
+
+        ctx.drawImage(
+            img,
+            x + (r.width - w) / 2,
+            y + (r.height - h) / 2,
+            w,
+            h
+        );
+
+        ctx.restore();
+    }
+
+    // 3. 原本設定的文字
+    const texts = strip.querySelectorAll('.st_txt');
+
+    texts.forEach(el => {
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+
+        ctx.font =
+            `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+
+        ctx.fillStyle = cs.color;
+        ctx.textBaseline = 'top';
+
+        ctx.fillText(
+            el.textContent,
+            r.left - rect.left,
+            r.top - rect.top
+        );
+    });
+
+    // 4. 使用者放置的貼紙
+    const stickers = strip.querySelectorAll('.stk');
+
+    for (const el of stickers) {
+
+        const img = await loadPhotoImage(el.dataset.src);
+        const r = el.getBoundingClientRect();
+
+        ctx.drawImage(
+            img,
+            r.left - rect.left,
+            r.top - rect.top,
+            r.width,
+            r.height
+        );
+    }
+
+    // 5. 輸出 PNG
+    canvas.toBlob(blob => {
+
+        if (!blob) {
+            alert('圖片輸出失敗，請再試一次。');
+            return;
+        }
+
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ISPY_PHOTO.png';
+
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+    }, 'image/png');
+}
+
+$('downloadPhoto').addEventListener(
+    'click',
+    downloadPhotoStrip
+);
+
+
 function buildOpts(box, list, key) {
   list.forEach((src, i) => {
     const b = document.createElement('button');
@@ -1113,6 +1251,7 @@ function stopCam() {
   $('camVideo').srcObject = null;
 }
 function enterShoot() {
+  $('downloadPhoto').disabled = true;
 photo.shots = Array(4).fill(null);
 photo.n = 0;
   renderStrips();
@@ -1125,8 +1264,15 @@ function exitShoot() {
   stopCam();
 }
 $('shootBtn').addEventListener('click', enterShoot);
-$('retake').addEventListener('click', () => {      // 重拍：退回上一格
-  if (photo.n > 0) { photo.n--; photo.shots[photo.n] = null; renderStrips(); }
+$('retake').addEventListener('click', () => {
+    if (photo.n > 0) {
+        photo.n--;
+        photo.shots[photo.n] = null;
+
+        $('downloadPhoto').disabled = true;
+
+        renderStrips();
+    }
 });
 $('nextShot').addEventListener('click', () => {    // 下一張：存下目前畫面
   const v = $('camVideo');
@@ -1142,7 +1288,10 @@ $('nextShot').addEventListener('click', () => {    // 下一張：存下目前�
   g.drawImage(v, (v.videoWidth - sw) / 2, (v.videoHeight - sh) / 2, sw, sh, 0, 0, c.width, c.height);
   photo.shots[photo.n++] = c.toDataURL('image/jpeg', .9);
   renderStrips();
-  if (photo.n >= 4) exitShoot();                    // 拍滿四張回到編輯畫面
+if (photo.n >= 4) {
+    $('downloadPhoto').disabled = false;
+    exitShoot();
+}               // 拍滿四張回到編輯畫面
 });
 
 // ===== 自訂鼠標 =====
@@ -1337,3 +1486,21 @@ document.addEventListener('pointerdown', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeMobileMenu();
 });
+// ===== 手機版禁止手勢自主切換頁面 =====
+if (window.matchMedia('(max-width: 700px)').matches) {
+
+    let touchStartY = 0;
+
+    document.addEventListener('touchstart', (e) => {
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+        const touchEndY = e.changedTouches[0].clientY;
+        const deltaY = touchEndY - touchStartY;
+
+        // 不執行任何頁面切換
+        // 保留正常觸控操作
+    }, { passive: true });
+
+}
