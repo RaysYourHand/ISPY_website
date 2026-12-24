@@ -1571,9 +1571,10 @@ body.jumping .sub { transition: none; }
   .caption { font-size: 13px; opacity: 1; }
   body:not(.opened) .caption { font-size: 0; }
   body:not(.opened) .cap_a { display: none; }
-  .m_footer { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-    position: fixed; left: 0; right: 0; bottom: 0; height: 70px; z-index: 3; background: #ffa9d6; color: #a3105f; font-size: 11px; font-weight: 800; }
-  .m_footer img { height: 22px; }
+ /* 手機版隱藏底部 Footer */
+.m_footer {
+    display: none !important;
+}
 
   /* CD 周邊 */
   .good { width: 90vw; }
