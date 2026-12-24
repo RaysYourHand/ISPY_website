@@ -1337,16 +1337,33 @@ a, button, .book, .bag, .fig, .cd, .card_front, .good_img, .nav_item, .arrow, .b
 .slot:nth-child(3) { top: 46.6%; }
 .slot:nth-child(4) { top: 67.9%; }
 .st_txt {
-    position: absolute;
-    font-size: 9cqw;
-    font-weight: 900;
-    font-style: normal;
-    white-space: nowrap;
-    letter-spacing: .04em;
-    text-shadow: 0 1px 2px rgba(180, 80, 140, .12);
+  position: absolute;
+  font-size: 8cqw;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: .08em;
+  white-space: nowrap;
+
+  padding: 1.2% 2.8%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 1);
+  border: 1px solid rgba(255, 255, 255, 1);
+
+  -webkit-text-stroke: .35px white;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 3px rgba(180, 90, 130, .2);
+  box-shadow: 0 2px 7px rgba(180, 90, 130, .12);
 }
-.st_top { left: 7%; top: .6%; }
-.st_bot { right: 6%; top: 89%; }
+
+.st_top {
+  left: 7%;
+  top: .6%;
+}
+
+.st_bot {
+  right: 6%;
+  top: 89%;
+}
 .stk { position: absolute; width: 38%; aspect-ratio: 1; translate: -50% -50%; background: center / contain no-repeat; }
 .stk_a { left: 78%; top: 39.5%; }     /* 貼紙位置 */
 .stk_b { left: 22%; top: 63%; }
@@ -1478,6 +1495,9 @@ body.jumping .sub { transition: none; }
 .menu_btn, .m_info, .m_footer, .page_tag, .nav_links .nav_icons { display: none; }
 
 @media (max-width: 700px) {
+  .m_footer {
+    display: none !important;
+}
       .cdback {
         display: none !important;
     }
@@ -1670,4 +1690,18 @@ body.jumping .sub { transition: none; }
   .songs { left: 50%; top: calc(130px + 85vw); translate: -50% 0; width: 76vw; gap: 10px; padding-bottom: 30px; }
   .sub .song { flex-shrink: 0; height: 46px; padding: 0 18px; font-size: 13px; }
   .sub .song.on { transform: scale(1.08); }
+  /* 手機版四格拍貼：避免下載按鈕與選項重疊 */
+#photoPage .download_btn {
+    position: relative;
+    top: 45px;
+    z-index: 20;
+}
+
+#photoPage .ptabs {
+    z-index: 5;
+}
+
+#photoPage .ppanel {
+    z-index: 4;
+}
 }
